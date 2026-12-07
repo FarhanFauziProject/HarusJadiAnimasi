@@ -303,12 +303,10 @@ export class World {
       if (tier === 1) {
         b.add(strip(T.d0, T.y0, T.d1, T.y1, 12, vRep, (i) => secOf(i, 1) === "home"), crowdHome);
         b.add(strip(T.d0, T.y0, T.d1, T.y1, 24, vRep, (i) => secOf(i, 1) === "away"), awayM);
-        // the VIP letters: one texture across the whole VIP run
-        const vipIdx = [...Array(NSEG).keys()].filter((i) => secOf(i, 1) === "vip");
-        const s0 = RING[vipIdx[0]].s, s1 = RING[vipIdx[vipIdx.length - 1] + 1].s;
+        // the VIP letters: one texture across the whole VIP run (the run straddles the ring seam, so u comes from z)
         const g = strip(T.d0, T.y0, T.d1, T.y1, 1, 1, (i) => secOf(i, 1) === "vip");
-        const uvA = g.attributes.uv as THREE.BufferAttribute;
-        for (let j = 0; j < uvA.count; j++) uvA.setX(j, 1 - (uvA.getX(j) - s0) / (s1 - s0)); // letters read left-to-right from the pitch
+        const uvA = g.attributes.uv as THREE.BufferAttribute, pA = g.attributes.position as THREE.BufferAttribute;
+        for (let j = 0; j < uvA.count; j++) uvA.setX(j, (pA.getZ(j) + 20) / 40); // left-to-right as seen from the pitch
         b.add(g, vipM);
       } else b.add(strip(T.d0, T.y0, T.d1, T.y1, 12, vRep, () => true), tier === 2 ? crowdHome : crowdUpper);
       // front wall / fascia below each tier

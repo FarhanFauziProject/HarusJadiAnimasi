@@ -90,7 +90,7 @@ const CAMS: Record<number, Key[]> = {
   // 2: behind the taker, keeper and goal ahead
   2: [{ f: 60, s: (f) => dolly([2.6, 1.25, SPOT[2] - 3.6], [0.3, 1.25, SPOT[2] + 0.6], pushK(f, 60, 0.0025), { fov: 40, roll: -0.03 }) }],
   // 3: from the pitch edge up into the home end (east stand, -x)
-  3: [{ f: 120, s: (f) => dolly([-PW - 3, 1.7, 8], [-PW - 30, 8, 14], pushK(f, 120, 0.0025), { fov: 50, roll: 0.03 }) }],
+  3: [{ f: 120, s: (f) => dolly([-PW + 2, 2.2, 6], [-PW - 30, 9, 14], pushK(f, 120, 0.0025), { fov: 50, roll: 0.03 }) }],
   // 4: high 3/4 over midfield, players spread
   4: [{ f: 180, s: (f) => dolly([14, 7, 18], [0, 0.6, 4], pushK(f, 180, 0.002), { fov: 44 }) }],
   // 5: from the far touchline across to the main stand (VIP letters, roof, scoreboard edge)
@@ -108,8 +108,8 @@ export const keyEnd = (id: number, f: number) => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 0 },
-  { f: 60, cInf: 12, focus: () => [0.3, 1.6, SPOT[2] + 0.6] }, // taker sharp, waiting players + stand soft
-  { f: 120, cInf: 8 }, // stand: focus = look
+  { f: 60, cInf: 10, focus: () => [0.3, 1.4, SPOT[2] + 0.3] }, // taker sharp, waiting players + stand soft
+  { f: 120, cInf: 6, focus: () => [-PW - 12, 4, 12] }, // stand: front rows of Bonek sharp, upper tiers soft
   { f: 180, cInf: 0 },
   { f: 240, cInf: 0 },
 ];
