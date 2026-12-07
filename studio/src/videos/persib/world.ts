@@ -407,7 +407,7 @@ export class World {
       fx += x / n; fz += z / n;
     }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(SUN_SHOT[id]?.az ?? (s.light === "golden" ? 140 : L.az)), el = THREE.MathUtils.degToRad(SUN_SHOT[id]?.el ?? (s.light === "golden" ? 28 : L.el));
+    const az = THREE.MathUtils.degToRad(SUN_SHOT[id]?.az ?? (s.light === "golden" ? 140 : L.az)), el = THREE.MathUtils.degToRad(SUN_SHOT[id]?.el ?? (s.light === "golden" ? 42 : L.el));
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
     this.sunCache.set(id, v);
@@ -583,10 +583,11 @@ const busTex = () => ctex("gbtBus", 1024, 256, (g) => {
 });
 const backdropTex = () => ctex("gbtBackdrop", 1024, 512, (g) => {
   g.fillStyle = "#f4f4f0"; g.fillRect(0, 0, 1024, 512);
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
-    const x = c * 210 + (r % 2) * 105, y = r * 128 + 30;
-    g.fillStyle = (r + c) % 2 ? "#1f8f4e" : "#1d4fa0"; g.font = "bold 40px Arial Black, Arial, sans-serif"; g.textAlign = "center";
-    g.fillText((r + c) % 3 === 0 ? "SUPER LEAGUE" : (r + c) % 3 === 1 ? "PERSEBAYA" : "PRESS CONF", x + 60, y + 50);
+  g.font = "bold 34px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) {
+    const x = 170 + c * 340 + (r % 2 ? 0 : 0), y = 55 + r * 102, k = (r + c) % 3;
+    g.fillStyle = k === 0 ? "#1f8f4e" : k === 1 ? "#1d4fa0" : "#2a2a30";
+    g.fillText(k === 0 ? "PERSEBAYA" : k === 1 ? "SUPER LEAGUE" : "PRESS CONFERENCE", x, y);
   }
 });
 const doorTex = () => ctex("gbtDoor", 512, 1024, (g) => {
@@ -654,7 +655,7 @@ function buildSets(R: THREE.Object3D, greyM: THREE.Material, concreteM: THREE.Ma
   tb.add(boxGeo(V(tx - 1.9, -0.2, tz - 16), V(tx + 1.9, 0, tz + 16)), floorM);
   tb.add(boxGeo(V(tx - 2.3, 0, tz - 16), V(tx - 1.9, 3.3, tz + 16), 2), wallM);
   tb.add(boxGeo(V(tx + 1.9, 0, tz - 16), V(tx + 2.3, 3.3, tz + 16), 2), wallM);
-  tb.add(boxGeo(V(tx - 2.3, 3.3, tz - 16), V(tx + 2.3, 3.6, tz + 16)), greyM);
+  tb.add(boxGeo(V(tx - 2.3, 3.3, tz - 16), V(tx + 2.3, 3.6, tz + 16), 0, true), greyM); // ceiling: bottom face on
   tb.add(boxGeo(V(tx - 2.3, 0, tz - 16.4), V(tx + 2.3, 3.6, tz - 16)), wallM);
   tb.build(R);
   unlit(doorTex(), 1.6, 3.0, V(tx, 1.5, tz - 15.95), 0, 0.9);

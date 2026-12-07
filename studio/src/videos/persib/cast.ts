@@ -487,7 +487,7 @@ const shotCast = (id: number, t: number, cam: CamInfo, out: Stage) => {
       break;
     case "walkout":
       fansEnd(cam, t, out, "west", "loud", -8, 26);
-      for (let k = 0; k < 6; k++) put(cam, t, out, 820 + k, k === 0 ? KEEPER_PSB : PSB(k), k === 0 ? "kpsb" : `psb${k % 5}`, -PW + 2 + k * 2.2, -1 + k * 1.7, { run: [1, 0.15], expr: k % 2 ? "stern" : "neutral", phase: (t * 1.4 + k * 0.23) % 1 });
+      for (let k = 0; k < 6; k++) put(cam, t, out, 820 + k, k === 0 ? KEEPER_PSB : PSB(k), k === 0 ? "kpsb" : `psb${k % 5}`, -PW + 1 + k * 1.5, 4 + k * 1.2, { run: [1, 0.15], expr: k % 2 ? "stern" : "neutral", phase: (t * 1.4 + k * 0.23) % 1 });
       break;
     case "penalty":
       put(cam, t, out, 501, PSY(0), "psy0", SPOT[0] + 0.3, SPOT[2] + 0.6, { expr: "stern", look: 1 });
@@ -496,8 +496,8 @@ const shotCast = (id: number, t: number, cam: CamInfo, out: Stage) => {
       break;
     case "goal1":
       fansEnd(cam, t, out, "south", "cheer", -16, 16);
-      put(cam, t, out, 501, PSY(0), "psy0", 3.2, -PL + 4.6, { expr: "laugh", wave: 1 });
-      put(cam, t, out, 840, KEEPER_PSB, "kpsb", -1.6, -PL + 0.9, { mode: "fall", expr: "pained" });
+      put(cam, t, out, 501, PSY(0), "psy0", 0.8, -PL + 3.5, { expr: "laugh", wave: 1 });
+      put(cam, t, out, 840, KEEPER_PSB, "kpsb", -1.2, -PL + 1.2, { mode: "fall", expr: "pained" });
       break;
     case "bench":
       put(cam, t, out, 850, TOLIC, "tolic", PW + 2.3, -0.6, { expr: "stern", wave: 1, look: -1 });
@@ -509,7 +509,7 @@ const shotCast = (id: number, t: number, cam: CamInfo, out: Stage) => {
       put(cam, t, out, 861, KEEPER_PSY, "kpsy", 0.6, PL - 0.9, { expr: "shock" });
       break;
     case "lagoa":
-      put(cam, t, out, 870, PSY(3), "psy3", -0.4, -PL + 9.4, { run: [0, -1], expr: "stern" });
+      put(cam, t, out, 870, PSY(3), "psy3", 0.8, -PL + 10, { run: [0, -1], expr: "stern" });
       put(cam, t, out, 840, KEEPER_PSB, "kpsb", 0.3, -PL + 3.2, { expr: "nervous", look: 0 });
       break;
     case "miss":
@@ -538,8 +538,8 @@ const shotCast = (id: number, t: number, cam: CamInfo, out: Stage) => {
       break;
     case "tunnel": {
       const [tx, , tz] = TUN_AT;
-      put(cam, t, out, 900, HAYE, "haye", tx - 0.75, tz + 1.4, { expr: "pained", tilt: 0.06 });
-      put(cam, t, out, 901, KEEPER_PSB, "kpsb", tx + 0.7, tz + 0.1, { expr: "dazed" });
+      put(cam, t, out, 900, HAYE, "haye", tx - 0.55, tz + 1.6, { expr: "pained", tilt: 0.06 });
+      put(cam, t, out, 901, KEEPER_PSB, "kpsb", tx + 0.6, tz + 0.2, { expr: "dazed" });
       put(cam, t, out, 902, FITRAH, "fitrah", tx - 0.15, tz - 1.6, { expr: "pained" });
       put(cam, t, out, 903, SHADOWMAN, "shadow", tx + 0.3, tz - 9.5, { expr: "neutral" });
       break;
