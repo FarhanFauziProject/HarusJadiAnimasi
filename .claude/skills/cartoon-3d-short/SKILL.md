@@ -11,8 +11,8 @@ Proven example: **The Bridge That Fell for a Song**. It is an original 67 s shor
 - Style research: `references/`.
 
 ## Setup (run once, before step 1)
-The skill folder IS the project. If `studio/node_modules/` or `studio/public/bridge/kenney/*.glb` is missing, run the
-setup script from the skill folder first: `powershell -ExecutionPolicy Bypass -File setup.ps1` on Windows,
+The repo root (HarusJadiAnimasi) IS the project; every path in this skill is relative to the repo root, not to this skill folder. If `studio/node_modules/` or `studio/public/bridge/kenney/*.glb` is missing, run the
+setup script from the repo root first: `powershell -ExecutionPolicy Bypass -File setup.ps1` on Windows,
 `bash setup.sh` on macOS/Linux. It checks Node/Python/ffmpeg, installs the npm packages, downloads the free Kenney
 models and sets `REMOTION_TMP`. Run every `node`/`npx`/`python scripts/...` command below from `studio/`.
 - Always render with `REMOTION_TMP` set to a folder on a drive with 20+ GB free (setup.ps1 saves it; check

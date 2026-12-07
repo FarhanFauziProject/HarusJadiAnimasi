@@ -12,7 +12,7 @@ Dirender di laptop sendiri.
 2. `powershell -ExecutionPolicy Bypass -File ambil-referensi.ps1` untuk mengambil frame dan lembar kontak referensi Ricks Clips (cuma tersimpan lokal).
 
 ## Isi penting
-- `SKILL.md`: aturan main untuk Claude.
+- `.claude/skills/cartoon-3d-short/SKILL.md`: skill-nya (otomatis dibaca Claude Code saat membuka repo ini).
 - `references/STYLE_BIBLE.md` + `references/reports/`: angka hasil ukur gaya (warna, garis tinta, cahaya, blur, gerak kamera, tekstur, karakter).
 - `studio/`: proyek Remotion, dengan contoh video jembatan di `studio/src/videos/bridge/`.
 
