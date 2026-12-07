@@ -3,7 +3,7 @@
 // reference study: continuous slow push-ins; symmetric ease-in-out moves ~23 f (10 in / 10 out), peak ~15 px/f at 720p;
 // big reframes are cuts; impacts are 7-frame kicks that flip sign every frame; no hand-held float.
 export const FPS = 30;
-export const TOTAL = 240; // look test: 4 shots x 60 f
+export const TOTAL = 300; // look test: 5 shots x 60 f
 export const D0 = 6.0; // bank top + deck height (m)
 export const HALF = 27; // towers at z = +-27, span 54 m
 export const FILES = [-1.65, -0.55, 0.55, 1.65];
@@ -43,13 +43,14 @@ export const deckY = (z: number, b: BridgeState) => D0 + b.bounce * shapeZ(z) - 
 // World: pitch on y = 0, length along z (goals at z = +-PL), width along x; main stand (roof, VIP) on +x.
 export const PW = 34, PL = 52.5;
 export type Light = "day" | "golden";
-export type Crowd = "match" | "penalty" | "none" | "march" | "fall" | "water" | "bank" | "tourists";
+export type Crowd = "match" | "penalty" | "fans" | "none" | "march" | "fall" | "water" | "bank" | "tourists";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number; towns?: boolean };
 export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 60, light: "golden", crowd: "none", tau: (t) => t },
   { id: 2, a: 60, b: 120, light: "golden", crowd: "penalty", tau: (t) => t },
-  { id: 3, a: 120, b: 180, light: "golden", crowd: "none", tau: (t) => t },
+  { id: 3, a: 120, b: 180, light: "golden", crowd: "fans", tau: (t) => t },
   { id: 4, a: 180, b: 240, light: "day", crowd: "match", tau: (t) => t },
+  { id: 5, a: 240, b: 300, light: "golden", crowd: "none", tau: (t) => t },
 ];
 export const XFADE: Record<number, number> = {};
 export const FLASH_AT = -100;
@@ -87,11 +88,13 @@ const CAMS: Record<number, Key[]> = {
   // 1: aerial of the bowl, late-afternoon light, slow push
   1: [{ f: 0, s: (f) => dolly([24, 150, -215], [0, 0, 18], pushK(f, 0, 0.002), { fov: 50 }) }],
   // 2: behind the taker, keeper and goal ahead
-  2: [{ f: 60, s: (f) => dolly([2.6, 1.25, SPOT[2] - 3.6], [0.3, 1.45, SPOT[2] + 0.6], pushK(f, 60, 0.0025), { fov: 40, roll: -0.03 }) }],
+  2: [{ f: 60, s: (f) => dolly([2.6, 1.25, SPOT[2] - 3.6], [0.3, 1.25, SPOT[2] + 0.6], pushK(f, 60, 0.0025), { fov: 40, roll: -0.03 }) }],
   // 3: from the pitch edge up into the home end (east stand, -x)
   3: [{ f: 120, s: (f) => dolly([-PW - 3, 1.7, 8], [-PW - 30, 8, 14], pushK(f, 120, 0.0025), { fov: 50, roll: 0.03 }) }],
   // 4: high 3/4 over midfield, players spread
   4: [{ f: 180, s: (f) => dolly([14, 7, 18], [0, 0.6, 4], pushK(f, 180, 0.002), { fov: 44 }) }],
+  // 5: from the far touchline across to the main stand (VIP letters, roof, scoreboard edge)
+  5: [{ f: 240, s: (f) => dolly([-12, 2.2, -6], [PW + 20, 9, 2], pushK(f, 240, 0.002), { fov: 46 }) }],
 };
 export const kickAt = (_t: number) => 0;
 export const camAt = (id: number, f: number): Cam => run(CAMS[id], f);
@@ -108,7 +111,11 @@ export const DOF: Dof[] = [
   { f: 60, cInf: 12, focus: () => [0.3, 1.6, SPOT[2] + 0.6] }, // taker sharp, waiting players + stand soft
   { f: 120, cInf: 8 }, // stand: focus = look
   { f: 180, cInf: 0 },
+  { f: 240, cInf: 0 },
 ];
+/** the ball per shot (on the spot for the penalty, at a runner's feet in open play) */
+export const ballAt = (id: number, t: number): V3 | null =>
+  id === 2 ? [SPOT[0], 0.11, SPOT[2]] : id === 4 ? [-1.5 + 0.9 * t, 0.11, 5 - 0.4 * t] : null;
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
   const d = DOF[i], p = DOF[Math.max(0, i - 1)];

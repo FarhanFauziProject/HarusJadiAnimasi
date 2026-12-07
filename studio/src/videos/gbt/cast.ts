@@ -451,6 +451,25 @@ const penaltyCast = (cam: CamInfo, t: number, out: Stage) => {
 };
 const PLx = 52.5;
 
+/** Bonek in the first rows of the home end (-x stand), as real cards in front of the painted crowd */
+const FAN_SHIRTS = ["#1f8f4e", "#1f8f4e", "#15161a", "#2fa35c", "#1f8f4e", "#f2f1ea", "#176b3c", "#1f8f4e"];
+const FANS = FAN_SHIRTS.map((c, v): Outfit => ({ jacket: c, pants: "#2a2a30", boots: "#2a2a30", hat: "hair", hair: HAIRS[v % 4], skin: DARK_SKINS[v % 5] }));
+const fansHomeEnd = (cam: CamInfo, t: number, out: Stage, z0: number, z1: number) => {
+  const A0 = 34 + 9;
+  let n = 0;
+  for (let row = 0; row < 8; row++) {
+    const d = 0.55 + row * 0.85, y = 1.5 + (d * 9.5) / 20;
+    for (let z = z0 + (row % 2) * 0.31; z < z1; z += 0.62) {
+      const i = 700 + n++;
+      if (hh(i, 7) < 0.08) continue; // a few gaps
+      const v = Math.floor(hh(i, 8) * 8), who: Who = { i, o: FANS[v], okey: `fan${v}` };
+      const expr = (["grin", "laugh", "grin", "shock"] as Expr[])[Math.floor(hh(i, 9) * 4)];
+      const wave = hh(i, 10) < 0.3 ? 1 : undefined, hop = hh(i, 11) < 0.2 ? Math.max(0, Math.sin(t * 8 + i)) * 0.12 : 0;
+      out.places.push(person(cam, who, -A0 - d, y + hop, z + (hh(i, 12) - 0.5) * 0.15, { side: false, mirror: false }, { mode: "stand", expr, wave }, {}, 0.92));
+    }
+  }
+};
+
 /** shot 4: open play in midfield, players running across the lens */
 const matchCast = (cam: CamInfo, t: number, out: Stage) => {
   for (let i = 0; i < 16; i++) {
@@ -496,6 +515,7 @@ export const stage = (id: number, t: number, b: BridgeState, cam: CamInfo): Stag
   if (s.crowd === "tourists") tourists(cam, t, out);
   if (s.crowd === "penalty") penaltyCast(cam, t, out);
   if (s.crowd === "match") matchCast(cam, t, out);
+  if (s.crowd === "fans") fansHomeEnd(cam, t, out, -6, 30);
   return out;
 };
 

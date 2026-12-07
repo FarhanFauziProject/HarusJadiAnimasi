@@ -12,7 +12,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, bridgeState, ShotDef, PW, PL } from "./story";
+import { FPS, SHOTS, camAt, bridgeState, ShotDef, PW, PL, ballAt } from "./story";
 
 // ---------------- assets ----------------
 const KENNEY = ["tree_oak", "tree_default", "tree_detailed", "tree_fat", "tree_cone", "plant_bushLarge", "plant_bush"];
@@ -187,6 +187,25 @@ const pitchTex = () => ctex("gbtPitch", 2 * XH * PX, 2 * ZH * PX, (g) => {
   }
   g.fillStyle = "#f4f6ee"; g.beginPath(); g.arc(X(0), Z(0), 0.2 * PX, 0, Math.PI * 2); g.fill();
 });
+/** the stadium screen: two names and the score, LED dots over it */
+const screenTex = (home: string, away: string, score: string) => ctex(`gbtScreen|${home}|${away}|${score}`, 1040, 360, (g) => {
+  g.fillStyle = "#0d1a14"; g.fillRect(0, 0, 1040, 360);
+  g.fillStyle = "#1f8f4e"; g.fillRect(0, 0, 1040, 70);
+  g.fillStyle = "#f2f1ea"; g.font = "bold 44px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("SUPER LEAGUE  •  PEKAN 12", 520, 37);
+  g.font = "bold 64px Arial Black, Arial, sans-serif";
+  g.fillStyle = "#7fe0a2"; g.fillText(home, 260, 190);
+  g.fillStyle = "#ffffff"; g.fillText(away, 780, 190);
+  g.font = "bold 92px Arial Black, Arial, sans-serif"; g.fillStyle = "#f3d23a"; g.fillText(score, 520, 290);
+  g.fillStyle = "rgba(0,0,0,0.28)";
+  for (let y = 0; y < 360; y += 6) g.fillRect(0, y, 1040, 2);
+  for (let x = 0; x < 1040; x += 6) g.fillRect(x, 0, 2, 360);
+});
+const ballTex = () => ctex("gbtBallT", 256, 128, (g) => {
+  g.fillStyle = "#f6f6f2"; g.fillRect(0, 0, 256, 128);
+  g.fillStyle = "#1d1d22";
+  for (let k = 0; k < 6; k++) { const x = 20 + k * 44, y = k % 2 ? 40 : 88; g.beginPath(); for (let a = 0; a < 5; a++) { const q = (a / 5) * Math.PI * 2; g.lineTo(x + 13 * Math.cos(q), y + 13 * Math.sin(q)); } g.fill(); }
+});
 const netTex = () => ctex("gbtNet", 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256); g.strokeStyle = "rgba(245,245,240,1)"; g.lineWidth = 3;
   for (let k = 0; k <= 16; k++) { g.beginPath(); g.moveTo(k * 16, 0); g.lineTo(k * 16, 256); g.stroke(); g.beginPath(); g.moveTo(0, k * 16); g.lineTo(256, k * 16); g.stroke(); }
@@ -201,7 +220,7 @@ const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 });
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 1: { az: 35, el: 30 }, 2: { az: 125, el: 32 }, 3: { az: 160, el: 34 }, 4: { az: 70, el: 42 } };
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 5: { az: 150, el: 30 }, 1: { az: 155, el: 32 }, 2: { az: 125, el: 32 }, 3: { az: 160, el: 34 }, 4: { az: 70, el: 42 } };
 
 export class World {
   root = new THREE.Group();
@@ -215,6 +234,7 @@ export class World {
   private sunCache = new Map<number, THREE.Vector3>();
   private cloudMaps: Record<"day" | "golden", THREE.Texture[]>;
   private clouds: THREE.Mesh[] = [];
+  private ball: THREE.Mesh;
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -338,6 +358,17 @@ export class World {
       for (const m of [backNet, roofNet]) { (m.material as THREE.Material).needsUpdate = true; m.layers.set(NOINK); R.add(m); }
       for (const x of [-w, w]) { const sn = new THREE.Mesh(new THREE.PlaneGeometry(2, h), netM); sn.rotation.y = Math.PI / 2; sn.position.set(x, h / 2, (z + back) / 2); sn.layers.set(NOINK); R.add(sn); }
     }
+    // ---- big screen over the north end (score) ----
+    const scr = new THREE.Group();
+    const scrFace = new THREE.Mesh(new THREE.PlaneGeometry(26, 9), new THREE.MeshBasicMaterial({ map: screenTex("PERSEBAYA", "PERSIB", "0 - 0"), color: new THREE.Color(1.25, 1.25, 1.25) }));
+    scrFace.position.z = 0.36; scrFace.layers.set(NOINK);
+    scr.add(new THREE.Mesh(new THREE.BoxGeometry(27, 10, 0.7), greyM), scrFace);
+    scr.position.set(0, TOPY + 6, B0 + TOPD - 4); scr.lookAt(0, TOPY + 2, 0);
+    for (const [x] of [[-9], [9]]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.8, 8, 0.8), greyM); leg.position.set(x, -8, -0.5); scr.add(leg); }
+    R.add(scr);
+    // ---- the ball: white toon sphere with dark panels ----
+    this.ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 2), lam("gbtBall", () => ({ map: ballTex() })));
+    this.ball.castShadow = true; R.add(this.ball);
     // ---- floodlight masts at the four corners (lamp faces glow: HDR emissive -> bloom) ----
     const mastB = new Batch();
     const lampM = new THREE.MeshBasicMaterial({ map: lampTex(), color: new THREE.Color(2.2, 2.2, 2.1) });
@@ -406,7 +437,7 @@ export class World {
     const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);
     this.sky.position.copy(cam.position);
-    untone(L.fog, this.fog.color); this.fog.near = L.fogNear * 2; this.fog.far = L.fogFar * 1.6;
+    untone(L.fog, this.fog.color); this.fog.near = Math.max(L.fogNear * 2, dist * 1.3); this.fog.far = this.fog.near + 650; // the aerial sits ~260 m out: no haze over the bowl
     scene.fog = this.fog; scene.background = null;
     const showSun = s.light === "golden";
     this.sunDisc.visible = showSun;
@@ -419,6 +450,9 @@ export class World {
       m.lookAt(cam.position.x, m.position.y, cam.position.z);
       mat.map = this.cloudMaps[s.light][i % 4];
     }
+    const bp = ballAt(id, t);
+    this.ball.visible = !!bp;
+    if (bp) { this.ball.position.set(...bp); this.ball.rotation.set(t * 3, t * 2, 0); }
     // ---- cast ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, t, bridgeState(id, t), { pos: cam.position, right });
