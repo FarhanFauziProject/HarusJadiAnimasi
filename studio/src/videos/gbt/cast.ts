@@ -456,7 +456,7 @@ const matchCast = (cam: CamInfo, t: number, out: Stage) => {
   for (let i = 0; i < 16; i++) {
     const home = i % 2 === 0, sp = 3.2 + hh(i, 3) * 2.2, dir = hh(i, 4) * Math.PI * 2;
     const dx = Math.cos(dir), dz = Math.sin(dir);
-    const x0 = (hh(i, 1) - 0.5) * 40, z0 = (hh(i, 2) - 0.5) * 34;
+    const x0 = (hh(i, 1) - 0.5) * 22, z0 = (hh(i, 2) - 0.5) * 18 + 2;
     const x = x0 + dx * sp * t * 0.2, z = z0 + dz * sp * t * 0.2;
     const o = home ? PSY(i >> 1) : PSB(i >> 1), who: Who = { i: 600 + i, o, okey: `${home ? "psy" : "psb"}${(i >> 1) % 5}` };
     const phase = q((t * sp / 1.6 + hh(i, 5)) % 1, 60);

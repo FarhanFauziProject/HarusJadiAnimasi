@@ -85,13 +85,13 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 export const SPOT: V3 = [0, 0, -PL + 11];
 const CAMS: Record<number, Key[]> = {
   // 1: aerial of the bowl, late-afternoon light, slow push
-  1: [{ f: 0, s: (f) => dolly([88, 62, -118], [0, 4, -6], pushK(f, 0, 0.002), { fov: 46 }) }],
+  1: [{ f: 0, s: (f) => dolly([24, 150, -215], [0, 0, 18], pushK(f, 0, 0.002), { fov: 50 }) }],
   // 2: behind the taker, keeper and goal ahead
   2: [{ f: 60, s: (f) => dolly([2.6, 1.25, SPOT[2] - 3.6], [0.3, 1.45, SPOT[2] + 0.6], pushK(f, 60, 0.0025), { fov: 40, roll: -0.03 }) }],
   // 3: from the pitch edge up into the home end (east stand, -x)
-  3: [{ f: 120, s: (f) => dolly([-PW - 2.5, 1.7, 8], [-PW - 24, 13, 18], pushK(f, 120, 0.0025), { fov: 46, roll: 0.03 }) }],
+  3: [{ f: 120, s: (f) => dolly([-PW - 3, 1.7, 8], [-PW - 30, 8, 14], pushK(f, 120, 0.0025), { fov: 50, roll: 0.03 }) }],
   // 4: high 3/4 over midfield, players spread
-  4: [{ f: 180, s: (f) => dolly([24, 14, 26], [0, 0, 2], pushK(f, 180, 0.002), { fov: 44 }) }],
+  4: [{ f: 180, s: (f) => dolly([14, 7, 18], [0, 0.6, 4], pushK(f, 180, 0.002), { fov: 44 }) }],
 };
 export const kickAt = (_t: number) => 0;
 export const camAt = (id: number, f: number): Cam => run(CAMS[id], f);

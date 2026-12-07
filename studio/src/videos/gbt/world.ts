@@ -151,7 +151,8 @@ const fasciaTex = () => ctex("gbtFascia", 2048, 128, (g) => {
   g.fillStyle = "#176b3c"; g.fillRect(0, 0, 2048, 128);
   g.fillStyle = "#f3d23a"; g.fillRect(0, 10, 2048, 12); g.fillRect(0, 106, 2048, 12);
   g.fillStyle = "#f2f1ea"; g.font = "bold 58px Arial Black, Arial, sans-serif"; g.textBaseline = "middle";
-  for (let k = 0; k < 4; k++) g.fillText(k % 2 ? "SURABAYA" : "GELORA BUNG TOMO", 40 + k * 512, 66);
+  g.textAlign = "center";
+  for (let k = 0; k < 2; k++) g.fillText(k % 2 ? "SURABAYA" : "GELORA BUNG TOMO", 512 + k * 1024, 66);
 });
 /** pitch-side boards */
 const boardTex = () => ctex("gbtBoards", 2048, 128, (g) => {
@@ -166,8 +167,8 @@ const boardTex = () => ctex("gbtBoards", 2048, 128, (g) => {
 const XH = PW + 9, ZH = PL + 10, PX = 20;
 const pitchTex = () => ctex("gbtPitch", 2 * XH * PX, 2 * ZH * PX, (g) => {
   const W = 2 * XH * PX, H = 2 * ZH * PX, X = (x: number) => (x + XH) * PX, Z = (z: number) => (z + ZH) * PX;
-  g.fillStyle = "#3f8a3c"; g.fillRect(0, 0, W, H);
-  for (let k = 0; k < 14; k++) { g.fillStyle = k % 2 ? "#4f9e45" : "#469540"; g.fillRect(X(-PW - 2), Z(-PL + (k * 2 * PL) / 14), (2 * PW + 4) * PX, ((2 * PL) / 14) * PX); }
+  g.fillStyle = "#2d6530"; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 14; k++) { g.fillStyle = k % 2 ? "#367535" : "#2f6b30"; g.fillRect(X(-PW - 2), Z(-PL + (k * 2 * PL) / 14), (2 * PW + 4) * PX, ((2 * PL) / 14) * PX); }
   g.strokeStyle = "#f4f6ee"; g.lineWidth = 0.13 * PX; g.lineJoin = "miter";
   const rect = (x0: number, z0: number, x1: number, z1: number) => g.strokeRect(X(x0), Z(z0), (x1 - x0) * PX, (z1 - z0) * PX);
   rect(-PW, -PL, PW, PL);
@@ -200,7 +201,7 @@ const discTex = () => ctex("sunDisc", 128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 });
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 1: { az: 40, el: 14 }, 2: { az: 120, el: 16 }, 3: { az: 150, el: 18 }, 4: { az: 70, el: 40 } };
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 1: { az: 35, el: 30 }, 2: { az: 125, el: 32 }, 3: { az: 160, el: 34 }, 4: { az: 70, el: 42 } };
 
 export class World {
   root = new THREE.Group();
@@ -263,7 +264,7 @@ export class World {
       b.add(flat(x0, x1, z0, z1, -0.02, (x1 - x0) / 8, (z1 - z0) / 8), outM);
     const plazaM = lam("gbtPlaza", () => ({ map: stoneHD("gbtPlazaHD", ["#c9c4bb", "#bfbab0", "#d1ccc2", "#b8b2a8"], "#9b958b") }));
     b.add(ringFlat(TOPD, TOPD + 58, -0.01), plazaM);
-    const apronM = lam("gbtApron", () => ({ color: "#3a7f39" }));
+    const apronM = lam("gbtApron", () => ({ color: "#2b632e" }));
     b.add(ringFlatInner(-0.005), apronM); // between the pitch texture and the stands
 
     // ---- stands ----
