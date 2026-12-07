@@ -1,0 +1,22 @@
+node_modules/
+studio/out/
+studio/backup/
+studio/public/bridge/kenney/
+# reference frames from the studied channel: style study only, never redistributed
+references/frames/
+references/sheets/
+# render output, voice and audio stems are big; keep scripts only
+studio/shorts/*/voice/*.wav
+studio/shorts/*/audio/*.wav
+studio/shorts/*/audio/stems/
+.env
+studio/shorts/molasses/
+# Work-in-progress drafts (Gojo short, local experiments) — not part of the public template
+gojo-short/
+studio/src/videos/gojo/
+studio/shorts/gojo/
+studio/patch.py
+studio/scripts/_alone.py
+
+# video referensi (Ricks Clips dll): jangan pernah di-push
+referensi/
