@@ -1,0 +1,712 @@
+[
+{
+"word": "Lima",
+"start": 0.0,
+"end": 0.24
+},
+{
+"word": "puluh",
+"start": 0.32,
+"end": 0.48
+},
+{
+"word": "ribu",
+"start": 0.56,
+"end": 0.88
+},
+{
+"word": "kursi",
+"start": 0.96,
+"end": 1.24
+},
+{
+"word": "hijau.",
+"start": 1.28,
+"end": 2.0
+},
+{
+"word": "Nol",
+"start": 2.24,
+"end": 2.48
+},
+{
+"word": "Bobotoh.",
+"start": 2.64,
+"end": 3.44
+},
+{
+"word": "Dan",
+"start": 3.6,
+"end": 3.76
+},
+{
+"word": "Persib",
+"start": 3.84,
+"end": 4.24
+},
+{
+"word": "tetap",
+"start": 4.4,
+"end": 4.72
+},
+{
+"word": "pulang",
+"start": 4.76,
+"end": 5.04
+},
+{
+"word": "bawa",
+"start": 5.08,
+"end": 5.28
+},
+{
+"word": "tiga",
+"start": 5.44,
+"end": 5.68
+},
+{
+"word": "gol.",
+"start": 5.76,
+"end": 6.08
+},
+{
+"word": "Minggu",
+"start": 6.56,
+"end": 6.8
+},
+{
+"word": "sore,",
+"start": 6.88,
+"end": 7.36
+},
+{
+"word": "Gelora",
+"start": 7.44,
+"end": 7.84
+},
+{
+"word": "Bung",
+"start": 7.92,
+"end": 8.0
+},
+{
+"word": "Tomo.",
+"start": 8.08,
+"end": 8.48
+},
+{
+"word": "Suporter",
+"start": 8.88,
+"end": 9.28
+},
+{
+"word": "tamu",
+"start": 9.36,
+"end": 9.68
+},
+{
+"word": "dilarang",
+"start": 9.72,
+"end": 10.0
+},
+{
+"word": "datang.",
+"start": 10.08,
+"end": 10.56
+},
+{
+"word": "Yang",
+"start": 10.96,
+"end": 11.12
+},
+{
+"word": "ada",
+"start": 11.2,
+"end": 11.52
+},
+{
+"word": "cuma",
+"start": 11.6,
+"end": 11.84
+},
+{
+"word": "Bonek...",
+"start": 11.92,
+"end": 12.8
+},
+{
+"word": "dan",
+"start": 12.92,
+"end": 13.04
+},
+{
+"word": "juara",
+"start": 13.12,
+"end": 13.36
+},
+{
+"word": "bertahan",
+"start": 13.48,
+"end": 13.84
+},
+{
+"word": "yang",
+"start": 13.92,
+"end": 14.0
+},
+{
+"word": "lagi",
+"start": 14.16,
+"end": 14.4
+},
+{
+"word": "diuji.",
+"start": 14.48,
+"end": 15.16
+},
+{
+"word": "Menit",
+"start": 15.44,
+"end": 15.68
+},
+{
+"word": "empat",
+"start": 15.76,
+"end": 15.92
+},
+{
+"word": "lima",
+"start": 16.0,
+"end": 16.24
+},
+{
+"word": "lebih",
+"start": 16.32,
+"end": 16.56
+},
+{
+"word": "tiga.",
+"start": 16.6,
+"end": 16.96
+},
+{
+"word": "Penalti",
+"start": 17.28,
+"end": 17.64
+},
+{
+"word": "Rivera.",
+"start": 17.68,
+"end": 18.24
+},
+{
+"word": "Satu-nol",
+"start": 18.56,
+"end": 19.04
+},
+{
+"word": "buat",
+"start": 19.12,
+"end": 19.36
+},
+{
+"word": "tuan",
+"start": 19.413,
+"end": 19.52
+},
+{
+"word": "rumah.",
+"start": 19.6,
+"end": 20.08
+},
+{
+"word": "GBT",
+"start": 20.24,
+"end": 20.8
+},
+{
+"word": "meledak!",
+"start": 20.88,
+"end": 21.6
+},
+{
+"word": "Babak",
+"start": 22.08,
+"end": 22.28
+},
+{
+"word": "kedua,",
+"start": 22.32,
+"end": 22.96
+},
+{
+"word": "Tolic",
+"start": 23.04,
+"end": 23.36
+},
+{
+"word": "masukin",
+"start": 23.44,
+"end": 23.68
+},
+{
+"word": "Mutombo.",
+"start": 23.76,
+"end": 24.32
+},
+{
+"word": "Belum",
+"start": 24.64,
+"end": 24.8
+},
+{
+"word": "lima",
+"start": 24.88,
+"end": 25.04
+},
+{
+"word": "menit...",
+"start": 25.12,
+"end": 25.76
+},
+{
+"word": "sundulan.",
+"start": 25.8,
+"end": 26.4
+},
+{
+"word": "Satu-satu.",
+"start": 26.64,
+"end": 27.68
+},
+{
+"word": "Menit",
+"start": 27.76,
+"end": 27.92
+},
+{
+"word": "lima",
+"start": 28.0,
+"end": 28.16
+},
+{
+"word": "enam,",
+"start": 28.24,
+"end": 28.6
+},
+{
+"word": "Lagoa",
+"start": 28.8,
+"end": 29.2
+},
+{
+"word": "tinggal",
+"start": 29.28,
+"end": 29.52
+},
+{
+"word": "berdua",
+"start": 29.6,
+"end": 30.0
+},
+{
+"word": "sama",
+"start": 30.08,
+"end": 30.24
+},
+{
+"word": "Teja...",
+"start": 30.32,
+"end": 31.04
+},
+{
+"word": "bolanya",
+"start": 31.12,
+"end": 31.44
+},
+{
+"word": "malah",
+"start": 31.52,
+"end": 31.68
+},
+{
+"word": "terbang",
+"start": 31.84,
+"end": 32.16
+},
+{
+"word": "ke",
+"start": 32.2,
+"end": 32.24
+},
+{
+"word": "langit",
+"start": 32.32,
+"end": 32.48
+},
+{
+"word": "Surabaya.",
+"start": 32.56,
+"end": 33.12
+},
+{
+"word": "Menit",
+"start": 33.44,
+"end": 33.68
+},
+{
+"word": "tujuh",
+"start": 33.76,
+"end": 33.893
+},
+{
+"word": "delapan,",
+"start": 33.92,
+"end": 34.48
+},
+{
+"word": "Sekulic",
+"start": 34.64,
+"end": 35.12
+},
+{
+"word": "nyontek",
+"start": 35.16,
+"end": 35.6
+},
+{
+"word": "di",
+"start": 35.64,
+"end": 35.68
+},
+{
+"word": "tengah",
+"start": 35.72,
+"end": 35.88
+},
+{
+"word": "kerumunan.",
+"start": 35.92,
+"end": 36.64
+},
+{
+"word": "Dua-satu.",
+"start": 36.68,
+"end": 37.68
+},
+{
+"word": "Dua",
+"start": 37.707,
+"end": 37.76
+},
+{
+"word": "menit",
+"start": 37.84,
+"end": 38.0
+},
+{
+"word": "kemudian,",
+"start": 38.08,
+"end": 38.8
+},
+{
+"word": "Menalo",
+"start": 38.92,
+"end": 39.28
+},
+{
+"word": "lari",
+"start": 39.36,
+"end": 39.6
+},
+{
+"word": "sendirian.",
+"start": 39.68,
+"end": 40.4
+},
+{
+"word": "Tiga-satu!",
+"start": 40.44,
+"end": 41.6
+},
+{
+"word": "GBT",
+"start": 41.68,
+"end": 42.08
+},
+{
+"word": "yang",
+"start": 42.12,
+"end": 42.16
+},
+{
+"word": "tadi",
+"start": 42.24,
+"end": 42.4
+},
+{
+"word": "meledak...",
+"start": 42.44,
+"end": 43.28
+},
+{
+"word": "sekarang",
+"start": 43.36,
+"end": 43.76
+},
+{
+"word": "sunyi.",
+"start": 43.84,
+"end": 44.32
+},
+{
+"word": "Untungnya,",
+"start": 44.72,
+"end": 45.52
+},
+{
+"word": "peluit",
+"start": 45.6,
+"end": 45.84
+},
+{
+"word": "akhir",
+"start": 45.92,
+"end": 46.24
+},
+{
+"word": "bunyi.",
+"start": 46.32,
+"end": 46.8
+},
+{
+"word": "Sialnya...",
+"start": 47.28,
+"end": 48.32
+},
+{
+"word": "ceritanya",
+"start": 48.4,
+"end": 48.88
+},
+{
+"word": "belum",
+"start": 49.0,
+"end": 49.12
+},
+{
+"word": "selesai.",
+"start": 49.16,
+"end": 49.76
+},
+{
+"word": "Di",
+"start": 50.16,
+"end": 50.24
+},
+{
+"word": "lorong",
+"start": 50.32,
+"end": 50.48
+},
+{
+"word": "ruang",
+"start": 50.56,
+"end": 50.72
+},
+{
+"word": "ganti,",
+"start": 50.8,
+"end": 51.44
+},
+{
+"word": "Thom",
+"start": 51.52,
+"end": 51.68
+},
+{
+"word": "Haye,",
+"start": 51.76,
+"end": 52.4
+},
+{
+"word": "Teja,",
+"start": 52.52,
+"end": 52.88
+},
+{
+"word": "dan",
+"start": 52.96,
+"end": 53.04
+},
+{
+"word": "Fitrah",
+"start": 53.12,
+"end": 53.52
+},
+{
+"word": "ngaku",
+"start": 53.6,
+"end": 53.92
+},
+{
+"word": "dipukul.",
+"start": 53.96,
+"end": 54.48
+},
+{
+"word": "Pelakunya",
+"start": 54.8,
+"end": 55.36
+},
+{
+"word": "diduga",
+"start": 55.44,
+"end": 55.76
+},
+{
+"word": "oknum",
+"start": 55.84,
+"end": 56.16
+},
+{
+"word": "tuan",
+"start": 56.24,
+"end": 56.4
+},
+{
+"word": "rumah.",
+"start": 56.48,
+"end": 56.8
+},
+{
+"word": "Tolic",
+"start": 57.12,
+"end": 57.44
+},
+{
+"word": "murka:",
+"start": 57.52,
+"end": 58.24
+},
+{
+"word": "orang",
+"start": 58.32,
+"end": 58.48
+},
+{
+"word": "kayak",
+"start": 58.52,
+"end": 58.72
+},
+{
+"word": "gitu",
+"start": 58.88,
+"end": 59.12
+},
+{
+"word": "harus",
+"start": 59.2,
+"end": 59.44
+},
+{
+"word": "disingkirkan",
+"start": 59.48,
+"end": 60.16
+},
+{
+"word": "dari",
+"start": 60.213,
+"end": 60.32
+},
+{
+"word": "sepak",
+"start": 60.4,
+"end": 60.56
+},
+{
+"word": "bola.",
+"start": 60.6,
+"end": 61.08
+},
+{
+"word": "Persib",
+"start": 61.28,
+"end": 61.68
+},
+{
+"word": "naik",
+"start": 61.76,
+"end": 62.0
+},
+{
+"word": "ke",
+"start": 62.04,
+"end": 62.08
+},
+{
+"word": "posisi",
+"start": 62.16,
+"end": 62.48
+},
+{
+"word": "lima.",
+"start": 62.56,
+"end": 63.2
+},
+{
+"word": "Di",
+"start": 63.24,
+"end": 63.28
+},
+{
+"word": "lapangan",
+"start": 63.4,
+"end": 63.76
+},
+{
+"word": "menang",
+"start": 63.84,
+"end": 64.0
+},
+{
+"word": "tiga-satu...",
+"start": 64.08,
+"end": 65.04
+},
+{
+"word": "di",
+"start": 65.08,
+"end": 65.12
+},
+{
+"word": "lorong,",
+"start": 65.2,
+"end": 65.84
+},
+{
+"word": "yang",
+"start": 65.92,
+"end": 66.0
+},
+{
+"word": "kalah",
+"start": 66.08,
+"end": 66.4
+},
+{
+"word": "sepak",
+"start": 66.48,
+"end": 66.72
+},
+{
+"word": "bola",
+"start": 66.8,
+"end": 66.96
+},
+{
+"word": "kita.",
+"start": 67.04,
+"end": 67.68
+}
+]
